@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube + Local Subtitles</title>
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body style="background:#0f1115; color:white; font-family:sans-serif;">
+  <h2>YouTube + Local Subtitles Player</h2>
+  <input type="text" id="ytlink" placeholder="Paste YouTube link here" style="width:80%" />
+  <button onclick="loadVideo()">Play</button>
+  <br><br>
+  <div id="player"></div>
+  <br>
+  <input type="file" id="subtitleFile" accept=".vtt,.srt" />
+  <video id="videoPlayer" controls style="width:80%; margin-top:15px;"></video>
+
+<script>
+  function loadVideo() {
+    const link = document.getElementById('ytlink').value;
+    document.getElementById('player').innerHTML =
+      '<iframe width="560" height="315" src="' + link.replace('watch?v=','embed/') +
+      '" frameborder="0" allowfullscreen></iframe>';
+  }
+
+  document.getElementById('subtitleFile').addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+      const video = document.getElementById('videoPlayer');
+      const url = URL.createObjectURL(file);
+      const track = document.createElement('track');
+      track.kind = "subtitles";
+      track.label = "Local";
+      track.src = url;
+      track.default = true;
+      video.appendChild(track);
+    }
+  });
+</script>
+</body>
+</html>
